@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bun Gunn</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- AUDIO -->
+<!-- ========================= -->
+
+<audio id="bgMusic" loop>
+    <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ========================= -->
+<!-- SPLASH SCREEN -->
+<!-- ========================= -->
+
+<section id="splashScreen">
+
+    <img
+        src="images/studio-logo.png"
+        id="studioLogo"
+        alt="ZabZab Studios">
+
+</section>
+
+<!-- ========================= -->
+<!-- MAIN MENU -->
+<!-- ========================= -->
+
+<section id="mainMenu" class="hidden">
+
+    <div id="menuBackground"></div>
+
+    <div id="menuContent">
+
+        <img
+            src="images/title.png"
+            id="gameTitle"
+            alt="Bun Gunn">
+
+        <div id="menuButtons">
+
+            <button id="newGameBtn">New Game</button>
+
+            <button id="loadGameBtn">Load Game</button>
+
+            <button id="creditsBtn">Credits</button>
+
+            <button id="settingsBtn">Settings</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- GAME -->
+<!-- ========================= -->
+
+<section id="gameScreen" class="hidden">
+
+    <div id="gameBackground"></div>
+
+    <!-- ========================= -->
+    <!-- HUD -->
+    <!-- ========================= -->
+
+    <button id="backButton">
+
+        ← Back
+
+    </button>
+
+    <div id="hud">
+
+        <div id="healthDisplay">
+            ❤️ ❤️ ❤️
+        </div>
+
+        <div class="hudItem">
+            Time Survived:
+            <span id="timeSurvived">00:00</span>
+        </div>
+
+        <div class="hudItem">
+            Shots Fired:
+            <span id="shotCount">0</span>
+        </div>
+
+        <div class="hudItem">
+            Enemies Eliminated:
+            <span id="enemyCount">0</span>
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- Tutorial -->
+    <!-- ========================= -->
+
+    <div id="tutorialPopup">
+
+        <div id="tutorialBox">
+
+            <h2>HOW TO PLAY</h2>
+
+            <p>Move the gun up and down with your mouse.</p>
+
+            <p>Click to shoot buns.</p>
+
+            <p>Don't let the chefs reach your bakery!</p>
+
+            <p class="continueText">
+
+                Click anywhere to begin.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- GAME AREA -->
+    <!-- ========================= -->
+
+    <div id="gameArea">
+
+        <img
+            src="images/gun.png"
+            id="gun"
+            alt="Gun">
+
+        <!--
+            Enemies and buns are created
+            automatically by JavaScript.
+        -->
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- GAME OVER -->
+    <!-- ========================= -->
+
+    <div id="gameOverScreen" class="hidden">
+
+        <div id="gameOverBox">
+
+            <h1>GAME OVER</h1>
+
+            <p>
+
+                Enemies Eliminated:
+                <span id="finalEnemies">0</span>
+
+            </p>
+
+            <p>
+
+                Shots Fired:
+                <span id="finalShots">0</span>
+
+            </p>
+
+            <p>
+
+                Time Survived:
+                <span id="finalTime">00:00</span>
+
+            </p>
+
+            <p>
+
+                Rank:
+                <span id="finalRank">Fresh Baker</span>
+
+            </p>
+
+            <button id="playAgainBtn">
+
+                Play Again
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SETTINGS -->
+<!-- ========================= -->
+
+<section id="settingsScreen" class="hidden">
+
+    <div id="settingsBox">
+
+        <h1>Settings</h1>
+
+        <button id="musicToggle">
+
+            Music: ON
+
+        </button>
+
+        <button id="settingsBack">
+
+            Back
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CREDITS -->
+<!-- ========================= -->
+
+<section id="creditsScreen" class="hidden">
+
+    <div id="creditsOverlay">
+
+        <div id="creditsBox">
+
+            <h1>Bun Gunn</h1>
+
+            <h2>Credits</h2>
+
+            <p><strong>Created By</strong></p>
+
+            <p>
+
+                Saed "Sam" Nimri
+
+            </p>
+
+            <br>
+
+            <p><strong>Studio</strong></p>
+
+            <p>
+
+                ZabZab Studios
+
+            </p>
+
+            <br>
+
+            <p>
+
+                Thank you for playing!
+
+            </p>
+
+            <button id="creditsBack">
+
+                Back
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

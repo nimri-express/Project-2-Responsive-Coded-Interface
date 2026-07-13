@@ -1,0 +1,558 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+    background:#111;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* ========================= */
+/* SPLASH */
+/* ========================= */
+
+#splashScreen{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    animation:fadeSplash 3s forwards;
+    z-index:1000;
+}
+
+#studioLogo{
+    width:min(550px,80vw);
+}
+
+@keyframes fadeSplash{
+
+    0%{opacity:0;}
+    20%,80%{opacity:1;}
+    100%{opacity:0;}
+
+}
+
+/* ========================= */
+/* SCREENS */
+/* ========================= */
+
+#mainMenu,
+#gameScreen,
+#creditsScreen,
+#settingsScreen{
+    position:fixed;
+    inset:0;
+}
+
+/* ========================= */
+/* MENU */
+/* ========================= */
+
+#menuBackground{
+    position:absolute;
+    inset:0;
+    background:url("images/bakery-bg.jpg") center/cover no-repeat;
+}
+
+#menuBackground::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+#menuContent{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+#gameTitle{
+    width:min(520px,85vw);
+    margin-bottom:60px;
+    animation:sway 5s ease-in-out infinite;
+}
+
+@keyframes sway{
+
+    0%,100%{
+        transform:rotate(-2deg);
+    }
+
+    50%{
+        transform:rotate(2deg);
+    }
+
+}
+
+#menuButtons{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+#menuButtons button,
+#backButton,
+#creditsBack,
+#settingsBack,
+#musicToggle,
+#playAgainBtn{
+
+    padding:16px 26px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#6b3f1d;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+#menuButtons button:hover,
+#backButton:hover,
+#creditsBack:hover,
+#settingsBack:hover,
+#musicToggle:hover,
+#playAgainBtn:hover{
+
+    background:#8b5528;
+
+    transform:translateX(8px);
+
+}
+
+/* ========================= */
+/* GAME */
+/* ========================= */
+
+#gameBackground{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(#88d7ff,#dff8ff);
+}
+
+#gameArea{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* ========================= */
+/* HUD */
+/* ========================= */
+
+#backButton{
+    position:absolute;
+    top:20px;
+    left:20px;
+    z-index:100;
+}
+
+#hud{
+
+    position:absolute;
+
+    top:20px;
+
+    right:20px;
+
+    z-index:100;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+    gap:10px;
+
+    color:white;
+
+    font-size:28px;
+
+    text-shadow:2px 2px 5px black;
+
+}
+
+#healthDisplay{
+
+    font-size:38px;
+
+}
+
+.hudItem{
+
+    background:rgba(0,0,0,.35);
+
+    padding:8px 14px;
+
+    border-radius:10px;
+
+}
+
+/* ========================= */
+/* GUN */
+/* ========================= */
+
+#gun{
+
+    position:absolute;
+
+    left:20px;
+
+    bottom:40px;
+
+    width:min(360px,28vw);
+
+    min-width:220px;
+
+    pointer-events:none;
+
+    user-select:none;
+
+}
+
+/* ========================= */
+/* PROJECTILE */
+/* ========================= */
+
+.bun{
+
+    position:absolute;
+
+    width:55px;
+
+    pointer-events:none;
+
+}
+
+/* ========================= */
+/* ENEMIES */
+/* ========================= */
+
+.enemy{
+
+    position:absolute;
+
+    width:120px;
+
+    pointer-events:none;
+
+    user-select:none;
+
+}
+
+/* ========================= */
+/* TUTORIAL */
+/* ========================= */
+
+#tutorialPopup{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:300;
+
+}
+
+#tutorialBox{
+
+    width:min(480px,90vw);
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+#tutorialBox h2{
+
+    margin-bottom:20px;
+
+}
+
+#tutorialBox p{
+
+    font-size:22px;
+
+    margin:14px 0;
+
+}
+
+.continueText{
+
+    font-size:18px;
+
+    color:#666;
+
+}
+
+/* ========================= */
+/* GAME OVER */
+/* ========================= */
+
+#gameOverScreen{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.75);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:500;
+
+}
+
+#gameOverBox{
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:22px;
+
+    width:min(520px,90vw);
+
+    text-align:center;
+
+}
+
+#gameOverBox h1{
+
+    font-size:58px;
+
+    margin-bottom:25px;
+
+    color:#b3261e;
+
+}
+
+#gameOverBox p{
+
+    font-size:28px;
+
+    margin:16px 0;
+
+}
+
+#playAgainBtn{
+
+    margin-top:25px;
+
+}
+
+/* ========================= */
+/* SETTINGS */
+/* ========================= */
+
+#settingsScreen{
+
+    background:#222;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+#settingsBox{
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+#settingsBox h1{
+
+    margin-bottom:20px;
+
+}
+
+#settingsBox button{
+
+    display:block;
+
+    width:240px;
+
+    margin:15px auto;
+
+}
+
+/* ========================= */
+/* CREDITS */
+/* ========================= */
+
+#creditsScreen{
+
+    background:url("images/credits-bg.jpg") center/cover no-repeat;
+
+}
+
+#creditsOverlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+#creditsBox{
+
+    color:white;
+
+    text-align:center;
+
+}
+
+#creditsBox h1{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+}
+
+#creditsBox h2{
+
+    margin-bottom:25px;
+
+}
+
+#creditsBox p{
+
+    font-size:26px;
+
+    margin:8px 0;
+
+}
+
+#creditsBack{
+
+    margin-top:30px;
+
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width:700px){
+
+    #gameTitle{
+
+        width:90vw;
+
+    }
+
+    #menuButtons button{
+
+        width:220px;
+
+        font-size:20px;
+
+    }
+
+    #hud{
+
+        font-size:18px;
+
+    }
+
+    #healthDisplay{
+
+        font-size:28px;
+
+    }
+
+    #gun{
+
+        width:42vw;
+
+        min-width:170px;
+
+    }
+
+    .enemy{
+
+        width:90px;
+
+    }
+
+    .bun{
+
+        width:42px;
+
+    }
+
+    #gameOverBox h1{
+
+        font-size:42px;
+
+    }
+
+    #gameOverBox p{
+
+        font-size:22px;
+
+    }
+
+}
